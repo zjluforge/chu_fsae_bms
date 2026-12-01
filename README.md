@@ -1,14 +1,16 @@
 # CHU FSAE BMS — 方程式赛车自研电池管理系统
-
 > 面向大学生方程式电动赛车的自研电池管理系统（Battery Management System, BMS），基于车规级 MCU 与 AUTOSAR CP 经典平台开发，实现电芯状态监测、故障保护、高压回路控制与整车 CAN 通信。
 
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![platform](https://img.shields.io/badge/mcu-NXP_S32K344‑AUTOSAR‑CP‑orange)]()
 [![status](https://img.shields.io/badge/dev‑status‑WIP‑yellow)]()
 
-<!-- 将硬件实拍/系统框图放入 images 文件夹，替换下面文件名即可 -->
 <p align="center">
-<img src="images/bms_system_block.png" width="800" alt="BMS系统架构框图">
+<img src="Photo/3D_CHD-FSC-BMS-Master_V4.1_2026-12-01.png" width="32%" alt="BMS Master主控板">
+<img src="Photo/3D_CHU_FSAE_BMS_772BJB_2026-12-01.png" width="32%" alt="BJB接线盒板">
+<img src="Photo/3D_CHU_FSAE_BMS_Slave_V2.0_2026-12-01.png" width="32%" alt="Slave从控采集板">
+<br>
+<sub>主控板｜BJB接线盒｜从控采集板</sub>
 </p>
 
 ## 📑 目录
@@ -34,11 +36,6 @@ BMS 与整车上的 VCU（整车控制器）、RES（遥控急停）、仪表等
 
 ## 硬件系统架构
 硬件整体采用 **BMU 主控单元 — BJB 电池接线盒 — CMU 电芯采集从板** 的三级分布式高压电池管理架构：
-
-<!-- 硬件实物图占位 -->
-<p align="center">
-<img src="images/bms_hardware_photo.png" width="700" alt="BMS硬件实物">
-</p>
 
 ### BMU 主控单元
 以车规级微控制器（NXP S32K344）作为主处理器，搭配功能安全系统基础芯片（SBC）完成多路电源供给、系统监控与故障管理；板载 CAN / CAN‑FD 收发器实现与整车 VCU、仪表、充电机等节点的车载网络交互；通过隔离网关芯片完成低压域与高压域之间的隔离菊花链通信。主控负责系统任务调度、状态算法运算、故障逻辑判断与高压接触器控制。
@@ -106,5 +103,5 @@ CMU 从板采集单体电芯数据，经隔离链路传输至 BJB；BJB 同步�
 ├── Cdd/                # 复杂驱动（AFE、隔离网关等）
 ├── Config/             # EB tresos / DBC / 标定配置
 ├── Docs/               # 设计说明、需求与测试文档
-├── images/             # README使用图片：框图、硬件实拍
+├── Photo/              # PCB 3D效果图、硬件图片
 └── README.md
